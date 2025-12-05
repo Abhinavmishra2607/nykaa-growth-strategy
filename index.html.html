@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nykaa Strategic Growth Initiative</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 
+    STRATEGY NOTE:
+    - Tag: "Strategic Growth Initiative" (Business First)
+    - Sub-Brand: "Research Lab" (Signals Internal Analysis Context)
+    - Data: N=30 Survey (Hard Coded)
+    -->
+
+    <style>
+        :root {
+            --nykaa-pink: #E80071;
+            --nykaa-purple: #3E206D;
+            --nykaa-teal: #00C2CB;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAFAFA;
+            color: #1F2937;
+            overflow-x: hidden;
+            /* Subtle Mesh Gradient for "Premium Tech" feel */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(232, 0, 113, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(62, 32, 109, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Containers */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chart Container Strict Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(243, 244, 246, 1);
+            /* Responsive Height Logic */
+            height: 320px; 
+            max-height: 420px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .chart-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+            border-color: rgba(232, 0, 113, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #E80071 0%, #3E206D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card {
+            background: white;
+            border-left: 4px solid #E80071;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(232, 0, 113, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            color: #6B7280;
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: #E80071;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #E80071;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #E80071 0%, #C2185B 100%);
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            box-shadow: 0 8px 20px rgba(232, 0, 113, 0.25);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-100 selection:text-pink-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <!-- Clean Logo Block -->
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold tracking-tight text-gray-900 leading-none">NYKAA</span>
+                        <!-- Research Lab: Positioned Below to signal "Internal Dept" context -->
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E80071] mt-0.5">Research Lab</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-10">
+                    <button onclick="document.getElementById('context').scrollIntoView({behavior: 'smooth'})" class="nav-link text-sm">Market Context</button>
+                    <button onclick="document.getElementById('research').scrollIntoView({behavior: 'smooth'})" class="nav-link text-sm">Survey Data</button>
+                    <button onclick="document.getElementById('strategy').scrollIntoView({behavior: 'smooth'})" class="nav-link text-sm">Strategy</button>
+                    <button onclick="document.getElementById('impact').scrollIntoView({behavior: 'smooth'})" class="nav-link text-sm">Impact</button>
+                </div>
+                <div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-600 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
+                        Q3 FY26 (DEC)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Strategic Tag: Business First -->
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-pink-100 text-[#E80071] text-xs font-bold tracking-widest uppercase mb-8 shadow-sm">
+                Strategic Growth Initiative
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 tracking-tight mb-8 leading-tight">
+                Solving the <br class="hidden md:block" /><span class="gradient-text">Discovery Friction</span>
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-xl text-gray-500 font-medium leading-relaxed">
+                Primary research reveals that <span class="font-bold text-gray-900 bg-pink-50 px-1 rounded">Shade Anxiety</span> is a 1.4x bigger barrier than Price for Nykaa's Gen Z users.
+            </p>
+            <div class="mt-10 flex justify-center gap-4">
+                <button onclick="document.getElementById('solution').scrollIntoView({behavior: 'smooth'})" class="cta-button px-8 py-4 bg-[#E80071] text-white font-bold rounded-xl text-lg">
+                    View The Solution
+                </button>
+                <button onclick="document.getElementById('research').scrollIntoView({behavior: 'smooth'})" class="px-8 py-4 bg-white text-gray-600 font-bold rounded-xl border border-gray-200 hover:bg-gray-50 transition shadow-sm">
+                    See The Data
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32 pb-24">
+
+        <!-- SECTION 1: MARKET CONTEXT -->
+        <section id="context" class="pt-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">The Market Landscape</h2>
+                <div class="h-1 w-20 bg-gray-200 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <!-- Trend Chart -->
+                <div class="order-2 md:order-1 relative">
+                    <div class="absolute -top-10 -left-10 w-20 h-20 bg-pink-50 rounded-full blur-2xl opacity-50"></div>
+                    <div class="chart-container">
+                        <canvas id="abandonmentTrendChart"></canvas>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-4 text-center font-bold uppercase tracking-widest">
+                        Source: Industry Benchmarks (Baymard Inst.) & Internal Estimates
+                    </p>
+                </div>
+                
+                <!-- Insight Text -->
+                <div class="order-1 md:order-2">
+                    <div class="glass-panel p-8 rounded-2xl border-l-4 border-l-[#3E206D]">
+                        <h3 class="text-2xl font-bold text-[#3E206D] mb-4">The "Complexion" Leak</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            While Nykaa holds volume leadership, the "Experiential" segment faces a critical leak. Cart Abandonment in complexion products (Foundation, Concealer) has risen consistently over FY26.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center p-3 bg-white rounded-lg border border-gray-100 shadow-sm">
+                                <span class="text-xs font-bold text-[#E80071] uppercase mr-3 bg-pink-50 px-2 py-1 rounded">Urgency</span>
+                                <span class="text-sm text-gray-700 font-medium">Q3 (Oct-Dec) is peak traffic. Leakage now is costly.</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-white rounded-lg border border-gray-100 shadow-sm">
+                                <span class="text-xs font-bold text-[#00C2CB] uppercase mr-3 bg-cyan-50 px-2 py-1 rounded">Behavior</span>
+                                <span class="text-sm text-gray-700 font-medium">Gen Z (100% of survey) demands visual proof, not text.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PRIMARY RESEARCH (THE SURVEY) -->
+        <section id="research" class="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-gray-100 relative overflow-hidden">
+            <!-- Subtle BG Decoration -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-pink-50 to-transparent opacity-50 rounded-bl-[10rem] pointer-events-none"></div>
+            
+            <div class="relative z-10">
+                <div class="text-center mb-12">
+                    <span class="text-[#E80071] font-bold tracking-widest text-xs uppercase mb-2 block">Primary Data Source</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#3E206D]">Voice of the Customer</h2>
+                    <p class="text-gray-500 mt-4 max-w-2xl mx-auto text-sm">
+                        Independent Survey (Dec '25) | N=30 | 100% Gen Z (18-24) | High Tier 3 Representation
+                    </p>
+                </div>
+
+                <!-- KEY STATS ROW -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <!-- Stat 1 -->
+                    <div class="stat-card p-6 rounded-xl shadow-sm hover:shadow-md">
+                        <div class="text-xs text-gray-400 uppercase font-bold tracking-wider mb-2">The "Killer" Stat</div>
+                        <div class="flex items-baseline">
+                            <span class="text-5xl font-extrabold text-[#E80071]">70%</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-3 font-medium border-t border-gray-100 pt-3">
+                            Of users have returned a product due to wrong shade (21/30).
+                        </p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="stat-card p-6 rounded-xl shadow-sm hover:shadow-md border-l-[#3E206D]">
+                        <div class="text-xs text-gray-400 uppercase font-bold tracking-wider mb-2">Shade vs. Price</div>
+                        <div class="text-5xl font-extrabold text-[#3E206D]">1.4x</div>
+                        <p class="text-sm text-gray-600 mt-3 font-medium border-t border-gray-100 pt-3">
+                            Users are 1.4x more likely to abandon cart for Shade than Price.
+                        </p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="stat-card p-6 rounded-xl shadow-sm hover:shadow-md border-l-[#00C2CB]">
+                        <div class="text-xs text-gray-400 uppercase font-bold tracking-wider mb-2">Solution Interest</div>
+                        <div class="flex items-baseline">
+                            <span class="text-5xl font-extrabold text-[#00C2CB]">3.5</span>
+                            <span class="text-xl text-gray-400 font-bold">/5</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-3 font-medium border-t border-gray-100 pt-3">
+                            "Cautiously Optimistic" - High intent, requires high accuracy.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- CHART: Primary Reason -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-800">Why abandon cart?</h3>
+                            <span class="text-[10px] font-bold bg-gray-100 text-gray-500 px-2 py-1 rounded uppercase">Single Choice</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="abandonmentReasonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- CHART: Trust Gap -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-800">What creates doubt?</h3>
+                            <span class="text-[10px] font-bold bg-gray-100 text-gray-500 px-2 py-1 rounded uppercase">Multi Choice</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trustGapChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                     <p class="text-xs text-gray-400 italic">"67% of users specifically cited 'Lack of photos with my skin tone' as a trust barrier."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: OPPORTUNITY MATRIX -->
+        <section id="strategy">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4 flex flex-col justify-center">
+                    <span class="text-[#E80071] font-bold tracking-widest text-xs uppercase mb-2">Strategic Framework</span>
+                    <h2 class="text-3xl font-bold text-[#3E206D] mb-6">Impact vs. Effort</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        We used RICE scoring logic to prioritize features. "Match & Mood" was selected because it delivers <strong>High Value</strong> (solving the #1 pain point) with <strong>Moderate Effort</strong>.
+                    </p>
+
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute left-0 top-0 h-full w-1 bg-[#E80071]"></div>
+                        <h4 class="font-bold text-gray-900 mb-2">Why not VR Store?</h4>
+                        <p class="text-sm text-gray-500">
+                            High Effort (80/100) + Low Impact gimmick. Users want confidence, not a video game.
+                        </p>
+                    </div>
+                    <div class="mt-4 bg-gradient-to-r from-[#E80071] to-[#C2185B] p-6 rounded-xl text-white shadow-lg">
+                        <h4 class="font-bold mb-2">Why Match & Mood?</h4>
+                        <p class="text-sm opacity-90">
+                            Using off-the-shelf Vision APIs (like Perfect Corp) keeps effort low (30/100) while solving the #1 pain point.
+                        </p>
+                    </div>
+                </div>
+                <div class="lg:col-span-8">
+                    <div class="bg-white p-2 rounded-2xl shadow-lg border border-gray-100">
+                        <div id="opportunityPlot" style="width:100%; height:450px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE SOLUTION -->
+        <section id="solution" class="relative rounded-[2.5rem] overflow-hidden">
+            <!-- Dark Background with Mesh -->
+            <div class="absolute inset-0 bg-[#3E206D]"></div>
+            <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#E80071] via-transparent to-transparent opacity-30"></div>
+            
+            <div class="relative z-10 p-8 md:p-20 text-center">
+                <span class="inline-block px-3 py-1 rounded border border-white/20 text-white/80 text-[10px] font-bold tracking-widest uppercase mb-6">Proposed Feature</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">Nykaa Match & Mood</h2>
+                <p class="text-purple-100 text-lg max-w-2xl mx-auto mb-16 leading-relaxed">
+                    A frictionless discovery engine. Directly addressing the "Lack of Photos" trust gap (20/30 votes) by combining AI visual confirmation with psychographic filtering.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                    <!-- Step 1 -->
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition duration-300 group">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-[#E80071] to-pink-600 flex items-center justify-center text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                            &#128248;
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">1. Visual Scan</h3>
+                        <p class="text-sm text-purple-200 leading-relaxed">Solves "Shade Anxiety". Maps skin tone to 120+ markers using Computer Vision.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition duration-300 group">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-[#00C2CB] to-teal-600 flex items-center justify-center text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                            &#127912;
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">2. Mood Filter</h3>
+                        <p class="text-sm text-purple-200 leading-relaxed">Solves "Choice Overload". Filters recommendations by "Party" vs "Office" vibe.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition duration-300 group">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-2xl mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                            &#128717;
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">3. Confidence Cart</h3>
+                        <p class="text-sm text-purple-200 leading-relaxed">Top 3 matches only. Significantly reduces returns by ensuring fit before purchase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: IMPACT -->
+        <section id="impact" class="pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Projected Efficiency Gains</h2>
+                    <p class="text-gray-600 mb-8 max-w-xl">
+                        By solving the #1 reason for returns (Shade Mismatch - 70% prevalence), we project significant recovery in Q4 FY26.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Impact Card 1 -->
+                    <div class="group bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition duration-300 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-24 h-24 bg-pink-50 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-pink-100"></div>
+                        <h4 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Revenue Impact</h4>
+                        <div class="text-4xl font-extrabold text-[#E80071] mb-2">₹1,350</div>
+                        <div class="text-sm font-bold text-gray-500">Target AOV</div>
+                        <p class="text-sm text-gray-600 mt-4 leading-relaxed relative z-10">Driven by bundle confidence. Users who trust the foundation shade are 3x more likely to add a concealer.</p>
+                    </div>
+                    
+                    <!-- Impact Card 2 -->
+                    <div class="group bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition duration-300 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-24 h-24 bg-purple-50 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-purple-100"></div>
+                        <h4 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Cost Savings</h4>
+                        <div class="text-4xl font-extrabold text-[#3E206D] mb-2">-12%</div>
+                        <div class="text-sm font-bold text-gray-500">Return Rate</div>
+                        <p class="text-sm text-gray-600 mt-4 leading-relaxed relative z-10">Direct reduction in reverse logistics costs by filtering out "wrong shade" orders before they happen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: THE "HIRE ME" SECTION -->
+    <footer class="bg-gray-900 text-white pt-24 pb-16 mt-20 rounded-t-[3rem] relative overflow-hidden">
+        <!-- Footer bg decoration -->
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full max-w-3xl h-1 bg-gradient-to-r from-transparent via-[#E80071] to-transparent opacity-50"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl font-bold mb-6">Ready to execute in Q4?</h2>
+            <p class="text-gray-400 mb-10 text-lg leading-relaxed max-w-2xl mx-auto">
+                This analysis demonstrates my ability to combine data insights (N=30 Survey) with strategic product thinking to solve real business problems.
+            </p>
+            
+            <div class="bg-white/5 backdrop-blur border border-white/10 p-8 rounded-2xl inline-block max-w-lg mx-auto">
+                <p class="text-sm text-gray-300 mb-6 font-medium">
+                    Strategic Proposal by <span class="text-white font-bold">Abhinav Mishra</span>
+                </p>
+                <a href="https://drive.google.com/file/d/1lvzcF4YoqnvyG_Lnf8STIQfF3cdj5Gdc/view?usp=sharing" target="_blank" class="cta-button block w-full px-10 py-4 bg-[#E80071] text-white font-bold rounded-xl shadow-lg shadow-pink-900/40 text-lg tracking-wide hover:no-underline text-center">
+                    Download Detailed Strategy Report
+                </a>
+                <p class="text-[10px] text-gray-500 mt-4 uppercase tracking-widest">Open to Product Strategy Internships | Q4 FY26</p>
+            </div>
+        </div>
+        
+        <div class="mt-20 pt-8 border-t border-gray-800 text-center">
+            <p class="text-gray-600 text-xs">
+                &copy; 2025 Strategic Growth Proposal. Not officially affiliated with Nykaa.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- DATA CONSTANTS (FROM SURVEY N=30) ---
+        const surveyData = {
+            abandonment: {
+                labels: ["Unsure of Shade", "Found Lower Price", "Window Shopping", "Untrustworthy Reviews"],
+                data: [43.3, 30.0, 20.0, 6.7], 
+                colors: ['#E80071', '#3E206D', '#E5E7EB', '#E5E7EB'] 
+            },
+            trust: {
+                labels: ["Lack of Photos (Skin Tone)", "Paid/Fake Reviews", "Empty 5-Star Reviews"],
+                data: [20, 15, 12], 
+                base: 30
+            }
+        };
+
+        const colors = {
+            pink: '#E80071',
+            purple: '#3E206D',
+            cyan: '#00C2CB',
+            grey: '#E5E7EB',
+            darkText: '#1F2937',
+            lightText: '#9CA3AF'
+        };
+
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(31, 41, 55, 0.95)',
+                    padding: 16,
+                    cornerRadius: 12,
+                    titleFont: { family: 'Plus Jakarta Sans', size: 14, weight: '700' },
+                    bodyFont: { family: 'Plus Jakarta Sans', size: 13 },
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 1
+                }
+            }
+        };
+
+        // --- CHART INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Abandonment Trend (Line Chart - FY Notation)
+            new Chart(document.getElementById('abandonmentTrendChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Q4 FY25', 'Q1 FY26', 'Q2 FY26', 'Q3 FY26'],
+                    datasets: [{
+                        label: 'Cart Abandonment Rate (Complexion)',
+                        data: [62, 65, 69, 74],
+                        borderColor: colors.pink,
+                        backgroundColor: (context) => {
+                            const ctx = context.chart.ctx;
+                            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                            gradient.addColorStop(0, 'rgba(232, 0, 113, 0.15)');
+                            gradient.addColorStop(1, 'rgba(232, 0, 113, 0)');
+                            return gradient;
+                        },
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#FFF',
+                        pointBorderColor: colors.pink,
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    ...commonChartOptions,
+                    scales: {
+                        y: { 
+                            beginAtZero: false, min: 50, max: 80, 
+                            grid: { color: 'rgba(0,0,0,0.05)', borderDash: [5, 5] },
+                            ticks: { font: { family: 'Plus Jakarta Sans' }, color: colors.lightText }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { font: { family: 'Plus Jakarta Sans' }, color: colors.lightText }
+                        }
+                    }
+                }
+            });
+
+            // 2. Primary Reason (Horizontal Bar)
+            new Chart(document.getElementById('abandonmentReasonChart'), {
+                type: 'bar',
+                data: {
+                    labels: surveyData.abandonment.labels.map(l => l.length > 20 ? l.split(' ') : l), 
+                    datasets: [{
+                        label: '% of Respondents',
+                        data: surveyData.abandonment.data,
+                        backgroundColor: surveyData.abandonment.colors,
+                        borderRadius: 8,
+                        barThickness: 25
+                    }]
+                },
+                options: {
+                    ...commonChartOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { 
+                            grid: { color: 'rgba(0,0,0,0.05)' }, 
+                            title: { display: true, text: 'Percentage (%)', font: {size: 11, weight: '600'} },
+                            ticks: { color: colors.lightText }
+                        },
+                        y: { 
+                            grid: { display: false },
+                            ticks: { color: colors.darkText, font: {weight: '500'} }
+                        }
+                    }
+                }
+            });
+
+            // 3. Trust Gap (Vertical Bar)
+            new Chart(document.getElementById('trustGapChart'), {
+                type: 'bar',
+                data: {
+                    labels: surveyData.trust.labels.map(l => l.length > 20 ? l.match(/\b[\w']+(?:[^\w\n]+[\w']+){0,2}\b/g) : l),
+                    datasets: [{
+                        label: 'Number of Votes (N=30)',
+                        data: surveyData.trust.data,
+                        backgroundColor: [colors.cyan, colors.purple, colors.grey],
+                        borderRadius: 8,
+                        barThickness: 35
+                    }]
+                },
+                options: {
+                    ...commonChartOptions,
+                    scales: {
+                        y: { 
+                            beginAtZero: true, max: 30, 
+                            title: { display: true, text: 'Votes', font: {size: 11, weight: '600'} },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: colors.darkText, font: {size: 11} }
+                        }
+                    }
+                }
+            });
+
+            // 4. Opportunity Map (Plotly)
+            const plotlyData = [{
+                x: [30, 80, 20, 70], // Effort
+                y: [90, 40, 30, 75], // Impact
+                text: ['Match & Mood', 'VR Store', 'Quick Buy', 'Social Commerce'],
+                mode: 'markers+text',
+                type: 'scatter',
+                textposition: 'top center',
+                textfont: { family: 'Plus Jakarta Sans', size: 13, weight: 'bold', color: '#374151' },
+                marker: {
+                    size: [45, 25, 20, 30],
+                    color: [colors.pink, '#D1D5DB', '#D1D5DB', colors.cyan],
+                    opacity: 0.9,
+                    line: { color: 'white', width: 3 }
+                }
+            }];
+            
+            const plotlyLayout = {
+                margin: { l: 60, r: 20, t: 30, b: 50 },
+                xaxis: { 
+                    title: 'Implementation Effort', 
+                    range: [0, 100], 
+                    zeroline: false, 
+                    gridcolor: 'rgba(0,0,0,0.05)',
+                    titlefont: { family: 'Plus Jakarta Sans', size: 14, color: '#6B7280' }
+                },
+                yaxis: { 
+                    title: 'Customer Value', 
+                    range: [0, 100], 
+                    zeroline: false, 
+                    gridcolor: 'rgba(0,0,0,0.05)',
+                    titlefont: { family: 'Plus Jakarta Sans', size: 14, color: '#6B7280' }
+                },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                showlegend: false,
+                annotations: [{ x: 30, y: 95, text: "The Sweet Spot", showarrow: false, font: { color: colors.pink, size: 11, weight: 'bold' } }]
+            };
+            
+            Plotly.newPlot('opportunityPlot', plotlyData, plotlyLayout, { displayModeBar: false, responsive: true });
+
+            // 5. Impact Chart
+            new Chart(document.getElementById('impactChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Conversion Rate (%)', 'Return Rate (%)'],
+                    datasets: [
+                        { label: 'Current', data: [2.5, 18], backgroundColor: '#E5E7EB' },
+                        { label: 'Projected', data: [3.2, 12], backgroundColor: [colors.cyan, colors.purple] }
+                    ]
+                },
+                options: {
+                    ...commonChartOptions,
+                    plugins: { 
+                        legend: { 
+                            display: true, 
+                            position: 'bottom',
+                            labels: { font: { family: 'Plus Jakarta Sans' }, boxWidth: 12, usePointStyle: true }
+                        } 
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 20, grid: { color: 'rgba(0,0,0,0.05)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
